@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           email: string
         }
+        ComputedFields: never
         Insert: {
           email: string
         }
@@ -30,16 +31,17 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          message: Json
+          message: NonNullable<Json>
           role: string
           thread_id: string
           ui_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          message: Json
+          message: NonNullable<Json>
           role: string
           thread_id: string
           ui_id: string
@@ -48,7 +50,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          message?: Json
+          message?: NonNullable<Json>
           role?: string
           thread_id?: string
           ui_id?: string
@@ -72,6 +74,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -97,6 +100,7 @@ export type Database = {
           name: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -121,7 +125,7 @@ export type Database = {
           exam: string
           id: string
           is_pinned: boolean
-          key_dates: Json
+          key_dates: NonNullable<Json>
           kind: string
           last_date: string | null
           official_url: string | null
@@ -133,12 +137,13 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exam?: string
           id?: string
           is_pinned?: boolean
-          key_dates?: Json
+          key_dates?: NonNullable<Json>
           kind?: string
           last_date?: string | null
           official_url?: string | null
@@ -155,7 +160,7 @@ export type Database = {
           exam?: string
           id?: string
           is_pinned?: boolean
-          key_dates?: Json
+          key_dates?: NonNullable<Json>
           kind?: string
           last_date?: string | null
           official_url?: string | null
@@ -171,7 +176,7 @@ export type Database = {
       }
       job_monitor_runs: {
         Row: {
-          errors: Json
+          errors: NonNullable<Json>
           finished_at: string | null
           id: string
           new_postings: number
@@ -179,8 +184,9 @@ export type Database = {
           started_at: string
           trigger: string
         }
+        ComputedFields: never
         Insert: {
-          errors?: Json
+          errors?: NonNullable<Json>
           finished_at?: string | null
           id?: string
           new_postings?: number
@@ -189,7 +195,7 @@ export type Database = {
           trigger?: string
         }
         Update: {
-          errors?: Json
+          errors?: NonNullable<Json>
           finished_at?: string | null
           id?: string
           new_postings?: number
@@ -212,6 +218,7 @@ export type Database = {
           telegram_chat_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_paused_at?: string | null
           ai_paused_reason?: string | null
@@ -262,7 +269,7 @@ export type Database = {
           notification_url: string | null
           opening_date: string | null
           phd_compulsory: boolean | null
-          previous_deadlines: Json
+          previous_deadlines: NonNullable<Json>
           published_date: string | null
           qualification: string | null
           salary: string | null
@@ -279,6 +286,7 @@ export type Database = {
           vacancies: string | null
           why_it_matters: string | null
         }
+        ComputedFields: never
         Insert: {
           age_limit?: string | null
           alerted_at?: string | null
@@ -302,7 +310,7 @@ export type Database = {
           notification_url?: string | null
           opening_date?: string | null
           phd_compulsory?: boolean | null
-          previous_deadlines?: Json
+          previous_deadlines?: NonNullable<Json>
           published_date?: string | null
           qualification?: string | null
           salary?: string | null
@@ -342,7 +350,7 @@ export type Database = {
           notification_url?: string | null
           opening_date?: string | null
           phd_compulsory?: boolean | null
-          previous_deadlines?: Json
+          previous_deadlines?: NonNullable<Json>
           published_date?: string | null
           qualification?: string | null
           salary?: string | null
@@ -382,6 +390,7 @@ export type Database = {
           organisation_type: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           content_hash?: string | null
@@ -415,6 +424,7 @@ export type Database = {
           trial_started_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           premium_until?: string | null
@@ -443,6 +453,7 @@ export type Database = {
           university: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -478,6 +489,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -497,7 +509,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_public_stats: { Args: never; Returns: Json }
+      get_public_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -505,8 +517,11 @@ export type Database = {
         }
         Returns: boolean
       }
-      jobs_auto_publish: { Args: never; Returns: boolean }
-      jobs_closing_soon_days: { Args: never; Returns: number }
+      jobs_auto_publish: { Args: Record<PropertyKey, never>; Returns: boolean }
+      jobs_closing_soon_days: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
