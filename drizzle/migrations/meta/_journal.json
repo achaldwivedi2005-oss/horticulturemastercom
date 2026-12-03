@@ -43,6 +43,13 @@
       "when": 1793115678808,
       "tag": "0005_exam_updates_and_current_listings",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796324439242,
+      "tag": "0006_enable_notes_trial_access",
+      "breakpoints": true
     }
   ]
 }

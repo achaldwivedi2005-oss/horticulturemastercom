@@ -1,0 +1,1 @@
+GRANT SELECT, INSERT, UPDATE ON TABLE public.note_access TO service_role;

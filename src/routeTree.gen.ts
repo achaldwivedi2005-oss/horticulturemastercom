@@ -25,6 +25,7 @@ import { Route as UpdatesRouteImport } from './routes/updates'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as NotesSlugRouteImport } from './routes/notes.$slug'
 import { Route as AuthenticatedChatThreadIdRouteImport } from './routes/_authenticated/chat.$threadId'
 import { Route as ApiPublicJobsScanRouteImport } from './routes/api/public/jobs/scan'
 
@@ -107,6 +108,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotesSlugRoute = NotesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => NotesRoute,
+} as any)
 const AuthenticatedChatThreadIdRoute =
   AuthenticatedChatThreadIdRouteImport.update({
     id: '/chat/$threadId',
@@ -128,13 +134,14 @@ export interface FileRoutesByFullPath {
   '/fruit-science': typeof FruitScienceRoute
   '/jobs': typeof JobsRoute
   '/materials': typeof MaterialsRoute
-  '/notes': typeof NotesRoute
+  '/notes': typeof NotesRouteWithChildren
   '/quizzes': typeof QuizzesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/updates': typeof UpdatesRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/api/chat': typeof ApiChatRoute
+  '/notes/$slug': typeof NotesSlugRoute
   '/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
   '/api/public/jobs/scan': typeof ApiPublicJobsScanRoute
 }
@@ -147,13 +154,14 @@ export interface FileRoutesByTo {
   '/fruit-science': typeof FruitScienceRoute
   '/jobs': typeof JobsRoute
   '/materials': typeof MaterialsRoute
-  '/notes': typeof NotesRoute
+  '/notes': typeof NotesRouteWithChildren
   '/quizzes': typeof QuizzesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/updates': typeof UpdatesRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/api/chat': typeof ApiChatRoute
+  '/notes/$slug': typeof NotesSlugRoute
   '/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
   '/api/public/jobs/scan': typeof ApiPublicJobsScanRoute
 }
@@ -168,13 +176,14 @@ export interface FileRoutesById {
   '/fruit-science': typeof FruitScienceRoute
   '/jobs': typeof JobsRoute
   '/materials': typeof MaterialsRoute
-  '/notes': typeof NotesRoute
+  '/notes': typeof NotesRouteWithChildren
   '/quizzes': typeof QuizzesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/updates': typeof UpdatesRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/api/chat': typeof ApiChatRoute
+  '/notes/$slug': typeof NotesSlugRoute
   '/_authenticated/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
   '/api/public/jobs/scan': typeof ApiPublicJobsScanRoute
 }
@@ -196,6 +205,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/api/chat'
+    | '/notes/$slug'
     | '/chat/$threadId'
     | '/api/public/jobs/scan'
   fileRoutesByTo: FileRoutesByTo
@@ -215,6 +225,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/api/chat'
+    | '/notes/$slug'
     | '/chat/$threadId'
     | '/api/public/jobs/scan'
   id:
@@ -235,6 +246,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
     | '/api/chat'
+    | '/notes/$slug'
     | '/_authenticated/chat/$threadId'
     | '/api/public/jobs/scan'
   fileRoutesById: FileRoutesById
@@ -249,7 +261,7 @@ export interface RootRouteChildren {
   FruitScienceRoute: typeof FruitScienceRoute
   JobsRoute: typeof JobsRoute
   MaterialsRoute: typeof MaterialsRoute
-  NotesRoute: typeof NotesRoute
+  NotesRoute: typeof NotesRouteWithChildren
   QuizzesRoute: typeof QuizzesRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   UpdatesRoute: typeof UpdatesRoute
@@ -371,6 +383,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notes/$slug': {
+      id: '/notes/$slug'
+      path: '/$slug'
+      fullPath: '/notes/$slug'
+      preLoaderRoute: typeof NotesSlugRouteImport
+      parentRoute: typeof NotesRoute
+    }
     '/_authenticated/chat/$threadId': {
       id: '/_authenticated/chat/$threadId'
       path: '/chat/$threadId'
@@ -403,6 +422,16 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface NotesRouteChildren {
+  NotesSlugRoute: typeof NotesSlugRoute
+}
+
+const NotesRouteChildren: NotesRouteChildren = {
+  NotesSlugRoute: NotesSlugRoute,
+}
+
+const NotesRouteWithChildren = NotesRoute._addFileChildren(NotesRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -413,7 +442,7 @@ const rootRouteChildren: RootRouteChildren = {
   FruitScienceRoute: FruitScienceRoute,
   JobsRoute: JobsRoute,
   MaterialsRoute: MaterialsRoute,
-  NotesRoute: NotesRoute,
+  NotesRoute: NotesRouteWithChildren,
   QuizzesRoute: QuizzesRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   UpdatesRoute: UpdatesRoute,

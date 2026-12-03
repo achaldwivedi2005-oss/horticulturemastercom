@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { TRIAL_MINUTES } from "./types";
+import { getTrialWindow } from "./types";
 import type { NoteSection } from "./types";
 
 export type NotesResponse =
@@ -22,27 +22,49 @@ export const openCropNotes = createServerFn({ method: "POST" })
     const sections = await loadSections(data.slug);
     if (!sections) throw new Error("Notes not found");
 
-    const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    const { data: isAdmin, error: roleError } = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "admin",
+    });
+    if (roleError) throw new Error("Could not verify notes access");
     if (isAdmin === true) return { status: "open", reason: "admin", endsAt: null, sections };
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const db = supabaseAdmin as any;
-    const { data: row } = await db.from("note_access").select("trial_started_at, premium_until").eq("user_id", context.userId).maybeSingle();
     const now = Date.now();
+    const { data: row, error: readError } = await supabaseAdmin
+      .from("note_access")
+      .select("trial_started_at, premium_until")
+      .eq("user_id", context.userId)
+      .maybeSingle();
+    if (readError) throw new Error("Could not read notes access");
 
-    if (row?.premium_until && new Date(row.premium_until).getTime() > now) {
+    if (row?.premium_until && Date.parse(row.premium_until) > now) {
       return { status: "open", reason: "premium", endsAt: row.premium_until, sections };
     }
 
-    let started: string | null = row?.trial_started_at ?? null;
-    if (!started) {
+    let startedAt = row?.trial_started_at ?? null;
+    if (!startedAt) {
       if (!data.startTrial) return { status: "trial-available" };
-      started = new Date(now).toISOString();
-      const { error } = await db.from("note_access").upsert({ user_id: context.userId, trial_started_at: started }, { onConflict: "user_id" });
-      if (error) throw new Error("Could not start trial");
+      const { error: insertError } = await supabaseAdmin.from("note_access").upsert(
+        { user_id: context.userId, trial_started_at: new Date(now).toISOString() },
+        { onConflict: "user_id", ignoreDuplicates: true },
+      );
+      if (insertError) throw new Error("Could not start trial");
+
+      // Re-read after the conflict-safe insert so concurrent requests cannot reset the trial clock.
+      const { data: stored, error: storedError } = await supabaseAdmin
+        .from("note_access")
+        .select("trial_started_at")
+        .eq("user_id", context.userId)
+        .single();
+      if (storedError || !stored?.trial_started_at) throw new Error("Could not confirm trial access");
+      startedAt = stored.trial_started_at;
     }
-    const ends = new Date(started).getTime() + TRIAL_MINUTES * 60_000;
-    if (ends > now) return { status: "open", reason: "trial", endsAt: new Date(ends).toISOString(), sections };
+
+    const trial = getTrialWindow(startedAt, now);
+    if (trial.status === "active") {
+      return { status: "open", reason: "trial", endsAt: trial.endsAt, sections };
+    }
+    if (trial.status === "available") return { status: "trial-available" };
     return { status: "locked", reason: "trial-used" };
   });

@@ -48,6 +48,20 @@ export function BranchList() {
           </>
         );
         const cls = "card-lift flex items-center gap-3 rounded-2xl border border-border bg-card p-4";
+        if (b.href === "/fruit-science") {
+          return (
+            <div key={b.name} className={`${cls} flex-wrap sm:flex-nowrap`}>
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary text-primary"><b.icon className="size-5" /></span>
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold">{i + 1}. {b.name}</p>
+                <Link to="/fruit-science" className="text-xs text-muted-foreground underline-offset-4 hover:text-primary hover:underline">Browse all fruit crops</Link>
+              </div>
+              <Button asChild variant="outline" size="sm" className="ml-auto">
+                <Link to="/notes/$slug" params={{ slug: "apple" }}>Apple notes</Link>
+              </Button>
+            </div>
+          );
+        }
         return b.href ? (
           <Link key={b.name} to={b.href} className={cls}>{inner}</Link>
         ) : (

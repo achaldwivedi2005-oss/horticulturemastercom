@@ -24,3 +24,21 @@ export const notePlans = [
 
 /** One-time free preview per student account, in minutes. */
 export const TRIAL_MINUTES = 15;
+
+export type TrialWindow =
+  | { status: "available" }
+  | { status: "active"; endsAt: string }
+  | { status: "used" };
+
+/** Resolves the one-time trial from its immutable database start time. */
+export function getTrialWindow(startedAt: string | null, nowMs: number): TrialWindow {
+  if (!startedAt) return { status: "available" };
+
+  const startedAtMs = Date.parse(startedAt);
+  if (!Number.isFinite(startedAtMs)) return { status: "used" };
+
+  const endsAtMs = startedAtMs + TRIAL_MINUTES * 60_000;
+  if (endsAtMs <= nowMs) return { status: "used" };
+
+  return { status: "active", endsAt: new Date(endsAtMs).toISOString() };
+}
