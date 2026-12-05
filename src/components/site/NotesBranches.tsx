@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { Apple, Carrot, ChevronRight, Flower2, Leaf, Package, Sprout } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { LogoBadge } from "@/components/site/Logo";
 import { StatusBadge } from "@/components/site/StatusBadge";
+import { Button } from "@/components/ui/button";
 
-export const branches = [
-  { name: "Fruit Science", icon: Apple, href: "/fruit-science" as const },
+export const branches: { name: string; icon: LucideIcon }[] = [
+  { name: "Fruit Science", icon: Apple },
   { name: "Vegetable Science", icon: Carrot },
   { name: "Floriculture", icon: Flower2 },
   { name: "Medicinal, Plantation & Spice Crops", icon: Leaf },
@@ -38,35 +40,31 @@ export function BranchList() {
     </div>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {branches.map((b, i) => {
-        const inner = (
-          <>
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
-              <b.icon className="size-5" />
-            </span>
-            <span className="min-w-0 flex-1 font-semibold">{i + 1}. {b.name}</span>
-            {!b.href && <StatusBadge status="soon" />}
-          </>
-        );
-        const cls = "card-lift flex items-center gap-3 rounded-2xl border border-border bg-card p-4";
-        if (b.href === "/fruit-science") {
+        if (b.name === "Fruit Science") {
           return (
-            <div key={b.name} className={`${cls} flex-wrap sm:flex-nowrap`}>
+            <div key={b.name} className="card-lift flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-nowrap">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary text-primary"><b.icon className="size-5" /></span>
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">{i + 1}. {b.name}</p>
                 <Link to="/fruit-science" className="text-xs text-muted-foreground underline-offset-4 hover:text-primary hover:underline">Browse all fruit crops</Link>
               </div>
               <Button asChild variant="outline" size="sm" className="ml-auto">
-                <Link to="/notes/$slug" params={{ slug: "apple" }}>Apple notes</Link>
+                <Link to="/notes/$slug_" params={{ slug: "apple" }}>Apple notes</Link>
               </Button>
             </div>
           );
         }
-        return b.href ? (
-          <Link key={b.name} to={b.href} className={cls}>{inner}</Link>
-        ) : (
-          <div key={b.name} className={cls}>{inner}</div>
+        const inner = (
+          <>
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
+              <b.icon className="size-5" />
+            </span>
+            <span className="min-w-0 flex-1 font-semibold">{i + 1}. {b.name}</span>
+            <StatusBadge status="soon" />
+          </>
         );
+        const cls = "card-lift flex items-center gap-3 rounded-2xl border border-border bg-card p-4";
+        return <div key={b.name} className={cls}>{inner}</div>;
       })}
     </div>
     </div>

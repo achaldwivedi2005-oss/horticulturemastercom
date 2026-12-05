@@ -18,7 +18,7 @@ export function FruitCropsGrid() {
             {g.fruits.map((f, i) => (
               <Reveal key={f.name} delay={(i % 5) * 50}>
                 {f.name === "Apple" ? (
-                  <Link to="/notes/$slug" params={{ slug: "apple" }} aria-label="Open Apple quick revision and ICAR JRF notes" className="card-lift block h-full overflow-hidden rounded-2xl border border-border bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <Link to="/notes/$slug_" params={{ slug: "apple" }} aria-label="Open Apple quick revision and ICAR JRF notes" className="card-lift block h-full overflow-hidden rounded-2xl border border-border bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <div className="grid aspect-square place-items-center bg-photo-tile p-3">
                       {f.image ? <img src={f.image} alt={f.name} loading="lazy" className="size-full rounded-xl object-contain" /> : <Apple className="size-12 text-primary" aria-hidden />}
                     </div>

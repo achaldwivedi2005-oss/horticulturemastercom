@@ -118,8 +118,8 @@ export function AppleNotesReader({ slug }: { slug: string }) {
         </div>
         <div className="min-w-0">
           <div className="mb-2 flex flex-wrap items-center gap-2">
-            <StatusBadge status="active" label="Fruit Science" />
-            <StatusBadge status="active" label="Public quick notes" />
+            <StatusBadge status="live" label="Fruit Science" />
+            <StatusBadge status="live" label="Public quick notes" />
           </div>
           <h1 className="font-display text-3xl font-extrabold sm:text-4xl">Apple</h1>
           <p className="mt-2 text-base text-muted-foreground"><Rich text={appleShort.botanical} /></p>

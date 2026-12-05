@@ -19,3 +19,4 @@
 - Split the materials library using explicit Horticulture Master branding in file/folder names; keep every other PDF in Other books to avoid misattributing authorship.
 - Keep fruit names, aliases and photo pointers together in the shared fruit catalogue; downloaded photos use Lovable Assets to avoid third-party image dependencies.
 - Cache public Drive listings briefly and coalesce concurrent reads; only reuse recently verified public files during outages to reduce quota failures without retaining revoked access indefinitely.
+- Crop notes keep public revision content separate from server-delivered full notes; authenticated server functions enforce trial and membership access to avoid exposing premium material in public bundles.

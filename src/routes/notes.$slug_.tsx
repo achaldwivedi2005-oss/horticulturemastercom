@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppleNotesReader } from "@/components/notes/AppleNotesReader";
 
-export const Route = createFileRoute("/notes/$slug")({
+export const Route = createFileRoute("/notes/$slug_")({
   head: ({ params }) => {
     const crop = params.slug === "apple" ? "Apple" : "Fruit Crop";
     const title = `${crop} Notes — ICAR JRF Quick Revision | Horticulture Master`;

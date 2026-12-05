@@ -19,11 +19,13 @@ Spec reference: user's "PROJECT OBJECTIVE — Advanced Intelligence, RAG chatbot
 - [x] Added sources: ICAR-CISH, ICAR-CIAH, NHB; fixed ICAR HQ + ASRB links
 - [x] "Exams & News" page (ICAR PG/PhD counselling, ASRB NET/ARS, horticulture news) with Hindi toggle, homepage notifications, admin add/edit/hide/pin
 - [x] Current YP/SRF/state vacancies added by hand from official pages (3 Nov); monitor now skips old archive notices
+- [x] Apple public quick revision with diagrams, full JRF notes behind a login-required one-time 15-minute preview, and SRF marked coming soon
 
 ## Blocked
 - [ ] Re-reading jobs (blocked: AI credits used up; daily credits reset 05:30 IST, then the next scheduled check refills the list)
 - [ ] Telegram alerts (blocked: needs a Telegram bot connected + bot added as admin of the channel)
 - [ ] NBPGR + ASRB pages time out from our server (may need Firecrawl)
+- [ ] Membership checkout (blocked: awaiting the owner's payment method)
 
 ## Next (from spec)
 - [x] Fix Study Materials disappearing during temporary Drive failures

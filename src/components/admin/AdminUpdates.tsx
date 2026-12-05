@@ -95,7 +95,7 @@ export function AdminUpdates() {
         kind: row.kind ?? "Notice",
         summary: row.summary?.trim() || null,
         summary_hi: row.summary_hi?.trim() || null,
-        key_dates: textToKeyDates(datesText) as unknown as Json,
+        key_dates: textToKeyDates(datesText) as unknown as NonNullable<Json>,
         last_date: normaliseDate(row.last_date ?? null),
         official_url: row.official_url?.trim() || null,
         source_name: row.source_name?.trim() || null,

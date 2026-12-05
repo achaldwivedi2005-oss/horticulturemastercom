@@ -25,7 +25,7 @@ import { Route as UpdatesRouteImport } from './routes/updates'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
-import { Route as NotesSlugRouteImport } from './routes/notes.$slug'
+import { Route as NotesSlugRouteImport } from './routes/notes.$slug_'
 import { Route as AuthenticatedChatThreadIdRouteImport } from './routes/_authenticated/chat.$threadId'
 import { Route as ApiPublicJobsScanRouteImport } from './routes/api/public/jobs/scan'
 
@@ -109,7 +109,7 @@ const ApiChatRoute = ApiChatRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotesSlugRoute = NotesSlugRouteImport.update({
-  id: '/$slug',
+  id: '/$slug_',
   path: '/$slug',
   getParentRoute: () => NotesRoute,
 } as any)
@@ -183,7 +183,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/api/chat': typeof ApiChatRoute
-  '/notes/$slug': typeof NotesSlugRoute
+  '/notes/$slug_': typeof NotesSlugRoute
   '/_authenticated/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
   '/api/public/jobs/scan': typeof ApiPublicJobsScanRoute
 }
@@ -246,7 +246,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
     | '/api/chat'
-    | '/notes/$slug'
+    | '/notes/$slug_'
     | '/_authenticated/chat/$threadId'
     | '/api/public/jobs/scan'
   fileRoutesById: FileRoutesById
@@ -383,8 +383,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/notes/$slug': {
-      id: '/notes/$slug'
+    '/notes/$slug_': {
+      id: '/notes/$slug_'
       path: '/$slug'
       fullPath: '/notes/$slug'
       preLoaderRoute: typeof NotesSlugRouteImport
